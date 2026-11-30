@@ -1,3 +1,18 @@
+# Self Reflection -------
+#
+# 1) Dropping is the most ambiguous to me, because filling data only changes one cell but dropping removes a whole row. Flagging does not do anything to the data, so its not as
+# destructive as the other two. I would want a lot of additional information to make that call, such as the context or why, because removing data without
+# a trace can weaken the validity of the rest of the data.
+#
+# 2) I think anyone who did not read the original dataset would understand my comments/code, because I only looked over the data setmyself a few times
+# and I was able to figure it out. It is all pretty self explanatory; empty cells should be removed, column titles should be in lowercase and underscores for easier and safer
+# data processing, etc.
+#
+# 3) The most important thing I noticed about the dataset that I did not expect was that there were placeholder values in certain columns, such as the 9999 quantity sold. I was expecting
+# missing cells, but placeholder values make it a bit more difficult because it is not as detectable because it could pass as a regular value.
+#
+# ------------------------ 
+
 import pandas as pd
 
 # Exercise 1
@@ -7,8 +22,11 @@ with open ("data/messy_sales.csv") as csv:
     df = pd.read_csv(csv)
     df.info()
     print(df.isnull().sum())
-    # Write the 3 comments here
-
+# Three data quality issues that I can see are:
+# 1) Order Dates should be in data format, not strings
+# 2) Unit Price should be float, not str
+# 3) Quantity sold should be int, not float
+#
 
 
 # Exercise 2
